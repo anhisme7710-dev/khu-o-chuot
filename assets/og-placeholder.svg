@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="khu ổ chuột — Vào hẻm là chơi">
+  <defs>
+    <radialGradient id="lampGlow" cx="50%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#F5C542" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#E8743B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1E1A17" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#1E1A17"/>
+  <rect width="1200" height="630" fill="url(#lampGlow)"/>
+  <!-- String wire -->
+  <path d="M0 78 Q300 135 600 92 T1200 84" fill="none" stroke="#120F0D" stroke-width="6"/>
+  <g>
+    <circle cx="150" cy="103" r="16" fill="#F5C542"/>
+    <circle cx="320" cy="112" r="16" fill="#E8743B"/>
+    <circle cx="490" cy="100" r="16" fill="#5FAF7A"/>
+    <circle cx="710" cy="96" r="16" fill="#F5C542"/>
+    <circle cx="880" cy="108" r="16" fill="#E8743B"/>
+    <circle cx="1050" cy="95" r="16" fill="#F5C542"/>
+  </g>
+  <!-- Signboard -->
+  <g transform="translate(210 190)">
+    <rect x="12" y="14" width="780" height="230" rx="28" fill="#120F0D"/>
+    <rect width="780" height="230" rx="28" fill="#2A241F" stroke="#E8743B" stroke-width="8"/>
+    <circle cx="36" cy="36" r="8" fill="#F5C542"/>
+    <circle cx="744" cy="36" r="8" fill="#F5C542"/>
+    <circle cx="36" cy="194" r="8" fill="#F5C542"/>
+    <circle cx="744" cy="194" r="8" fill="#F5C542"/>
+    <text x="390" y="128" text-anchor="middle" fill="#F3E9DC" font-family="sans-serif" font-weight="900" font-size="88" letter-spacing="2">khu ổ chuột</text>
+    <text x="390" y="186" text-anchor="middle" fill="#F5C542" font-family="sans-serif" font-weight="700" font-size="32">Vào hẻm là chơi — Board game tiếng Việt online</text>
+  </g>
+  <text x="600" y="510" text-anchor="middle" fill="#B8A99A" font-family="sans-serif" font-weight="600" font-size="26">Cờ Caro • Tiến Lên • Bầu Cua • Nối Từ • Ô Ăn Quan • Vẽ Bậy Đoán Chữ</text>
+</svg>

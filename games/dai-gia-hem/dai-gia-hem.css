@@ -1,0 +1,747 @@
+/* ĐẠI GIA HẺM — Saigon-alley 36-tile Monopoly-style board (10x10 perimeter) */
+
+.dgh-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: #F3E9DC;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.dgh-root *,
+.dgh-root *::before,
+.dgh-root *::after {
+  box-sizing: border-box;
+}
+
+/* Top toolbar */
+.dgh-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #120F0D;
+  background: #241F1B;
+  box-shadow: 0 3px 0 #120F0D;
+}
+
+.dgh-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dgh-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid #120F0D;
+  background: #2A241F;
+  color: #F3E9DC;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #120F0D;
+  transition: transform 80ms ease, background 120ms ease;
+}
+
+.dgh-chip-btn:hover:not(:disabled) {
+  background: #3A312A;
+}
+
+.dgh-chip-btn.is-active {
+  background: #F5C542;
+  color: #1A1410;
+}
+
+.dgh-chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dgh-bank-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  background: rgba(18, 15, 13, 0.55);
+  color: #F5C542;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Main responsive layout */
+.dgh-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .dgh-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Board viewport (contained pan/zoom for mobile) */
+.dgh-board-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  border-radius: 18px;
+  border: 3px solid #120F0D;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 197, 66, 0.14), transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0 18px,
+      rgba(0, 0, 0, 0.04) 18px 36px
+    ),
+    #1B1612;
+  box-shadow: 0 6px 0 #120F0D;
+  padding: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dgh-board-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: 4px;
+}
+
+.dgh-board-zoom-wrap {
+  transform-origin: top center;
+  transition: transform 180ms ease;
+}
+
+.dgh-board-stage.is-tilted .dgh-board {
+  transform: perspective(1050px) rotateX(20deg) scale(0.95);
+  box-shadow: 0 24px 30px rgba(0, 0, 0, 0.55), 0 8px 0 #120F0D;
+}
+
+/* 10x10 Perimeter Board = 36 tiles */
+.dgh-board {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(8, 1fr) 1.35fr;
+  grid-template-rows: 1.35fr repeat(8, 1fr) 1.35fr;
+  gap: 2px;
+  width: 660px;
+  height: 660px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 3px solid #120F0D;
+  background: #3A2C23;
+  box-shadow: inset 0 0 0 2px rgba(245, 197, 66, 0.2), 0 5px 0 #120F0D;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+  position: relative;
+}
+
+/* Individual Tile */
+.dgh-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 2px;
+  border-radius: 5px;
+  border: 1.5px solid #120F0D;
+  background: #F3E6D0;
+  color: #1E1610;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  transition: filter 100ms ease, box-shadow 120ms ease;
+}
+
+.dgh-tile:hover {
+  filter: brightness(1.04);
+  z-index: 3;
+}
+
+.dgh-tile.is-selected {
+  box-shadow: inset 0 0 0 2.5px #E8743B, 0 0 10px rgba(232, 116, 59, 0.85);
+  z-index: 5;
+}
+
+.dgh-tile.is-corner {
+  background: linear-gradient(145deg, #F5C542, #E09F2D);
+  border-width: 2px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.dgh-tile.is-card {
+  background: linear-gradient(145deg, #FFF3DC, #EBD4AC);
+}
+
+.dgh-tile.is-tax {
+  background: linear-gradient(145deg, #F5D5D2, #E5AFA9);
+}
+
+.dgh-tile.is-station {
+  background: linear-gradient(145deg, #DCE7EE, #BDD0DC);
+}
+
+.dgh-tile.is-utility {
+  background: linear-gradient(145deg, #DFECE4, #BFD8C8);
+}
+
+.dgh-tile.is-mortgaged {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(30, 22, 16, 0.14) 0 6px,
+    transparent 6px 12px
+  );
+  opacity: 0.82;
+}
+
+.dgh-tile-bar {
+  width: 100%;
+  height: 11px;
+  border-radius: 3px 3px 0 0;
+  border-bottom: 1.5px solid #120F0D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.dgh-group-brown { background: #7D4E34; }
+.dgh-group-sky { background: #6EB5D9; }
+.dgh-group-pink { background: #D96B98; }
+.dgh-group-orange { background: #E8743B; }
+.dgh-group-red { background: #C83E37; }
+.dgh-group-yellow { background: #F5C542; }
+.dgh-group-green { background: #4F9B6A; }
+.dgh-group-purple { background: #6F51A1; }
+
+.dgh-tile-name {
+  font-size: 7.4px;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 0 1px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.dgh-tile.is-corner .dgh-tile-name {
+  font-size: 9px;
+}
+
+.dgh-tile-price {
+  font-size: 7.5px;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  color: #3A2C23;
+  line-height: 1;
+}
+
+.dgh-tile-owner {
+  position: absolute;
+  bottom: 1px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #120F0D;
+  box-shadow: 0 1px 0 #120F0D;
+}
+
+.dgh-tile-houses {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 10px;
+}
+
+.dgh-house-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1px solid #120F0D;
+  background: #4F9B6A;
+}
+
+.dgh-storefront-dot {
+  width: 11px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid #120F0D;
+  background: #C83E37;
+}
+
+.dgh-tile-mort-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: rgba(18, 15, 13, 0.85);
+  color: #F5C542;
+  font-size: 6.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* Tokens on tile */
+.dgh-tile-tokens {
+  position: absolute;
+  inset: auto 1px 2px 1px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.dgh-token-wrap {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #120F0D;
+  background: #F6EBDA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 #120F0D;
+  animation: dgh-hop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dgh-token-wrap svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+@keyframes dgh-hop {
+  0% { transform: translateY(-10px) scale(0.82); }
+  60% { transform: translateY(-3px) scale(1.1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Center Hub (rows 2..9, cols 2..9) */
+.dgh-center {
+  grid-column: 2 / 10;
+  grid-row: 2 / 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px dashed rgba(245, 197, 66, 0.42);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(95, 175, 122, 0.2), transparent 72%),
+    linear-gradient(180deg, #1E3326, #17271E);
+  color: #F3E9DC;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.dgh-center-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.dgh-center-logo {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #F5C542;
+  text-shadow: 0 3px 0 #120F0D;
+}
+
+.dgh-center-sub {
+  font-size: 0.78rem;
+  color: rgba(243, 233, 220, 0.78);
+  font-weight: 600;
+}
+
+.dgh-string-lights {
+  width: 100%;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-top: 1.5px solid rgba(243, 233, 220, 0.3);
+}
+
+.dgh-bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F5C542;
+  box-shadow: 0 0 8px #F5C542;
+  margin-top: -4px;
+}
+
+.dgh-bulb:nth-child(even) {
+  background: #E8743B;
+  box-shadow: 0 0 8px #E8743B;
+}
+
+/* Dice area inside center hub */
+.dgh-dice-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.dgh-die {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 2.5px solid #120F0D;
+  background: #F6EBDA;
+  color: #1E1610;
+  font-size: 1.5rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #120F0D;
+}
+
+.dgh-die.is-rolling {
+  animation: dgh-roll 420ms ease-in-out;
+}
+
+@keyframes dgh-roll {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(0.95); }
+  75% { transform: rotate(270deg) scale(1.08); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.dgh-center-log {
+  width: 100%;
+  flex: 1 1 auto;
+  max-height: 185px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(245, 197, 66, 0.25);
+  background: rgba(18, 15, 13, 0.45);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.dgh-log-line {
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dgh-log-line:first-child {
+  border-left: 3px solid #F5C542;
+  color: #F5C542;
+  font-weight: 700;
+}
+
+/* Auction / Action Banner inside center */
+.dgh-center-banner {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid #F5C542;
+  background: rgba(36, 31, 27, 0.94);
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Side Panel */
+.dgh-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dgh-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid #120F0D;
+  background: #241F1B;
+  box-shadow: 0 4px 0 #120F0D;
+}
+
+.dgh-panel-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #F5C542;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Player assets list */
+.dgh-player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #3D332B;
+  background: #1B1612;
+}
+
+.dgh-player-card.is-turn {
+  border-color: #F5C542;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.35);
+}
+
+.dgh-player-card.is-bankrupt {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.dgh-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dgh-player-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dgh-player-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #120F0D;
+  flex-shrink: 0;
+}
+
+.dgh-player-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dgh-bot-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #7A9BB0;
+  color: #120F0D;
+  font-size: 0.65rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.dgh-bot-badge.is-temp {
+  background: #E8743B;
+}
+
+.dgh-player-cash {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #5FAF7A;
+  flex-shrink: 0;
+}
+
+.dgh-player-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: rgba(243, 233, 220, 0.75);
+}
+
+/* Action buttons */
+.dgh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid #120F0D;
+  background: #2A241F;
+  color: #F3E9DC;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #120F0D;
+  cursor: pointer;
+}
+
+.dgh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dgh-btn--primary {
+  background: #E8743B;
+  color: #1A1410;
+}
+
+.dgh-btn--gold {
+  background: #F5C542;
+  color: #1A1410;
+}
+
+.dgh-btn--green {
+  background: #5FAF7A;
+  color: #120F0D;
+}
+
+.dgh-btn--danger {
+  background: #C83E37;
+  color: #F3E9DC;
+}
+
+.dgh-action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Sticky bottom action bar (always accessible on 375px mobile) */
+.dgh-sticky-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid #F5C542;
+  background: rgba(23, 20, 17, 0.96);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Modal / Popup overlay for Property / Trade */
+.dgh-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(10, 8, 6, 0.72);
+}
+
+.dgh-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 86vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 3px solid #120F0D;
+  background: #241F1B;
+  color: #F3E9DC;
+  box-shadow: 0 8px 0 #120F0D;
+}
+
+.dgh-prop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dgh-prop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px solid #3D332B;
+  background: #1B1612;
+}
+
+.dgh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+
+.dgh-field select,
+.dgh-field input {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 2px solid #120F0D;
+  background: #171310;
+  color: #F3E9DC;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 480px) {
+  .dgh-board-viewport {
+    padding: 6px;
+  }
+
+  .dgh-center-logo {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dgh-die.is-rolling,
+  .dgh-token-wrap,
+  .dgh-board,
+  .dgh-board-zoom-wrap {
+    animation: none !important;
+    transition: none !important;
+  }
+}

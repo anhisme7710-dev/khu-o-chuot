@@ -1,0 +1,894 @@
+/* Shared game styles for Lobby (/sanh/), Game Detail (/game/<slug>/), Room (/phong/<mã>/) */
+/* Uses design tokens from styles/tokens.css */
+
+.game-page {
+  padding-block: var(--space-6) var(--space-12);
+  min-width: 0;
+}
+
+.game-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.game-breadcrumb a:hover {
+  color: var(--accent-lamp);
+}
+
+/* --- Chips & badges --- */
+.chips-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-ink);
+  background: linear-gradient(180deg, #3c3123, #2a2218);
+  color: var(--accent-lamp);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  box-shadow: var(--shadow-sticker-sm);
+  white-space: nowrap;
+}
+
+.room-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-ink);
+  background: var(--bg-input);
+  color: var(--accent-lamp);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-sticker-sm);
+}
+
+.room-code-pill:hover {
+  background: var(--bg-card-hover);
+}
+
+/* --- Lobby (/sanh/) --- */
+.lobby-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+  background: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.lobby-hero h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--accent-lamp);
+  letter-spacing: 0.02em;
+}
+
+.lobby-hero p {
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lobby-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.lobby-panel,
+.detail-card,
+.room-card-panel {
+  background: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.lobby-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.lobby-filter-btn {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-warm);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.lobby-filter-btn[aria-pressed="true"],
+.lobby-filter-btn.is-active {
+  background: var(--accent-brick);
+  border-color: var(--border-ink);
+  color: var(--text-ink);
+  box-shadow: var(--shadow-sticker-sm);
+}
+
+.lobby-rooms-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.live-room-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-wall);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker-sm);
+  min-width: 0;
+}
+
+.live-room-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.live-room-card h3 {
+  font-size: var(--text-lg);
+  color: var(--text-cream);
+}
+
+.live-room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.lobby-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lobby-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lobby-form input,
+.lobby-form select {
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  background: var(--bg-input);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  color: var(--text-cream);
+}
+
+.lobby-form input[type="checkbox"] {
+  min-height: 22px;
+  width: 22px;
+  accent-color: var(--accent-brick);
+}
+
+.checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
+/* --- Game Detail (/game/<slug>/) --- */
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: var(--accent-lamp);
+  margin-bottom: var(--space-2);
+}
+
+.detail-tagline {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.detail-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: 1.25rem;
+  color: var(--text-cream);
+  margin-top: var(--space-3);
+}
+
+.detail-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* --- Room / Play Screen (/phong/<mã>/) --- */
+.room-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.room-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker);
+}
+
+.room-topbar-left,
+.room-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.room-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--text-cream);
+}
+
+.spectate-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: rgba(122, 155, 176, 0.18);
+  border: 2px solid var(--accent-tin);
+  border-radius: var(--radius-md);
+  color: var(--text-cream);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Player bar */
+.player-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.player-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3);
+  background: var(--bg-wall);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker-sm);
+  min-width: 0;
+  transition: transform var(--dur-fast) var(--ease-bounce), border-color var(--dur-fast);
+}
+
+.player-slot.is-turn {
+  border-color: var(--accent-lamp);
+  box-shadow: var(--shadow-glow-lamp), var(--shadow-sticker-sm);
+  background: var(--bg-elevated);
+}
+
+.player-slot.is-offline {
+  opacity: 0.6;
+}
+
+.player-slot-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-slot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.player-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.player-status-dot.is-ready,
+.player-status-dot.is-online {
+  background: var(--accent-moss);
+}
+
+.player-status-dot.is-offline {
+  background: var(--accent-rust);
+}
+
+/* Turn clock bar */
+.turn-clock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  background: var(--bg-input);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-pill);
+}
+
+.turn-clock-track {
+  flex: 1;
+  height: 10px;
+  background: var(--bg-wall);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.turn-clock-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-moss), var(--accent-lamp));
+  border-radius: var(--radius-pill);
+  transition: width 200ms linear;
+}
+
+.turn-clock-fill.is-urgent {
+  background: linear-gradient(90deg, var(--accent-rust), var(--accent-brick));
+}
+
+.turn-clock-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-lamp);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Board stage */
+.board-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.board-controls .btn {
+  min-height: var(--tap-min);
+}
+
+/* --- Waiting lobby inside /phong/ --- */
+.waiting-box {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.waiting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.waiting-actions .btn,
+.waiting-actions select {
+  min-height: var(--tap-min);
+}
+
+/* --- Chat sidebar --- */
+.room-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.chat-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.chat-head {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-wall);
+  border-bottom: 2px solid var(--border-ink);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-messages {
+  height: 220px;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.chat-msg {
+  padding: 6px 10px;
+  background: var(--bg-wall);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-warm);
+  word-break: break-word;
+}
+
+.chat-msg-sender {
+  font-weight: 700;
+  color: var(--accent-lamp);
+  margin-right: 6px;
+}
+
+.chat-msg.is-spectator .chat-msg-sender {
+  color: var(--accent-tin);
+}
+
+.emoji-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border-warm);
+  background: var(--bg-wall);
+  overflow-x: auto;
+}
+
+.emoji-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-ink);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sticker-sm);
+  flex-shrink: 0;
+}
+
+.emoji-btn:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+
+.chat-form {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: var(--bg-wall);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  background: var(--bg-input);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  color: var(--text-cream);
+}
+
+.chat-form button {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+}
+
+/* --- Result Overlay --- */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(18, 15, 13, 0.78);
+}
+
+.result-card {
+  width: min(100%, 420px);
+  padding: var(--space-6);
+  background: var(--bg-card);
+  border: 3px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  color: var(--accent-lamp);
+}
+
+.result-sub {
+  color: var(--text-muted);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.result-actions .btn {
+  min-height: var(--tap-min);
+}
+
+/* =========================================================
+   Responsive Game Boards
+   ========================================================= */
+
+/* 1. Tic Tac Toe */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 336px);
+  margin-inline: auto;
+}
+
+.ttt-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 76px;
+  min-width: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 9vw, 3.2rem);
+  background: var(--bg-wall);
+  border: 3px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sticker);
+  color: var(--text-cream);
+  transition: transform var(--dur-fast) var(--ease-bounce), background var(--dur-fast);
+}
+
+.ttt-cell:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell.is-x {
+  color: var(--accent-brick);
+}
+
+.ttt-cell.is-o {
+  color: var(--accent-lamp);
+}
+
+.ttt-cell.is-win {
+  background: rgba(95, 175, 122, 0.28);
+  border-color: var(--accent-moss);
+}
+
+/* 2. Cờ Caro (scrollable viewport on small screens) */
+.caro-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 72vh;
+  padding: var(--space-2);
+  background: #231e19;
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+}
+
+.caro-board {
+  display: grid;
+  grid-template-columns: repeat(var(--caro-size, 15), 34px);
+  grid-template-rows: repeat(var(--caro-size, 15), 34px);
+  gap: 1px;
+  width: max-content;
+  margin-inline: auto;
+  background: var(--border-warm);
+  border: 2px solid var(--border-ink);
+}
+
+.caro-cell {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  background: #2d261f;
+  border: none;
+  color: var(--text-cream);
+}
+
+.caro-cell:hover:not(:disabled) {
+  background: #3d342a;
+}
+
+.caro-cell.is-x {
+  color: var(--accent-brick);
+}
+
+.caro-cell.is-o {
+  color: var(--accent-lamp);
+}
+
+.caro-cell.is-last {
+  outline: 2px solid var(--accent-moss);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.caro-cell.is-win {
+  background: rgba(95, 175, 122, 0.35);
+}
+
+/* 3. Rắn và Thang (10x10) */
+.snl-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: min(100%, 480px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  border: 3px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-wall);
+  box-shadow: var(--shadow-card);
+}
+
+.snl-cell {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 2px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1.8vw, 0.72rem);
+  color: var(--text-muted);
+  border: 1px solid rgba(18, 15, 13, 0.38);
+  min-width: 0;
+}
+
+.snl-cell.is-alt {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.snl-tokens {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.snl-token {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-ink);
+  box-shadow: 0 1px 0 #120f0d;
+}
+
+.snl-dice-btn {
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 800;
+}
+
+/* 4. Cờ Cá Ngựa (15x15 cross/Ludo grid) */
+.ccn-board {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  width: min(100%, 500px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  gap: 1px;
+  background: var(--border-ink);
+  border: 3px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.ccn-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-wall);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+}
+
+.ccn-cell.is-track {
+  background: #3a3129;
+}
+
+.ccn-piece {
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  border: 2px solid var(--border-ink);
+  box-shadow: 0 2px 0 #120f0d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-ink);
+}
+
+.ccn-piece.is-selectable {
+  cursor: pointer;
+  outline: 2px solid var(--accent-lamp);
+  outline-offset: 1px;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 960px) {
+  .lobby-layout,
+  .detail-grid,
+  .room-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat-messages {
+    height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-page {
+    padding-block: var(--space-4) var(--space-8);
+  }
+
+  .lobby-hero,
+  .lobby-panel,
+  .detail-card,
+  .room-card-panel,
+  .board-stage {
+    padding: var(--space-3);
+  }
+
+  .player-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .ttt-board {
+    gap: 8px;
+  }
+
+  .ttt-cell {
+    min-height: 68px;
+    min-width: 68px;
+  }
+}
+
+/* Keep explicit tap target floor on buttons inside game pages */
+.game-page button:not(.caro-cell):not(.ccn-cell):not(.snl-cell) {
+  min-height: var(--tap-min);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-clock-fill,
+  .ttt-cell,
+  .player-slot,
+  .emoji-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}

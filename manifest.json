@@ -1,0 +1,18 @@
+{
+  "name": "khu ổ chuột — Board game hẻm phố",
+  "short_name": "khu ổ chuột",
+  "description": "Chơi board game tiếng Việt online cùng bạn bè ngay trong trình duyệt: Đại Gia Hẻm, Cờ Tướng, Cờ Vua, Tiến Lên, Bầu Cua, Ô Ăn Quan và nhiều trò dân gian khác.",
+  "lang": "vi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1E1A17",
+  "theme_color": "#1E1A17",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

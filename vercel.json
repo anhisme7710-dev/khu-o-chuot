@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/game/:slug", "destination": "/game/index.html" },
+    { "source": "/game/:slug/", "destination": "/game/index.html" },
+    { "source": "/phong/:code", "destination": "/phong/index.html" },
+    { "source": "/phong/:code/", "destination": "/phong/index.html" }
+  ]
+}

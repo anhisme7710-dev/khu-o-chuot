@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Phòng chơi — khu ổ chuột</title>
+  <meta name="description" content="Phòng chơi board game trực tuyến realtime tại khu ổ chuột. Hỗ trợ chơi online, bot, chơi chung máy, khán giả và chat emoji." />
+  <meta name="theme-color" content="#1E1A17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="khu ổ chuột" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Phòng chơi — khu ổ chuột" />
+  <meta property="og:description" content="Bấm vào link để vào ngay bàn chơi cùng bạn bè!" />
+  <meta property="og:image" content="../assets/og-placeholder.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="manifest" href="../manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/game.css" />
+  <link rel="stylesheet" href="../games/_shared/board/board.css" />
+  <link rel="stylesheet" href="../games/_shared/cards/cards.css" />
+  <link rel="stylesheet" href="../games/dai-gia-hem/dai-gia-hem.css" />
+  <style>
+    .room-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
+    @media (min-width: 901px) {
+      .room-layout-grid--waiting {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      }
+      .room-layout-grid--playing {
+        grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.95fr);
+      }
+    }
+  </style>
+
+  <script defer src="../data/games.js"></script>
+  <script defer src="../components/Illustrations.js"></script>
+  <script defer src="../components/Header.js"></script>
+  <script defer src="../components/Footer.js"></script>
+  <script defer src="../components/Modal.js"></script>
+  <script defer src="../js/local-backend.js"></script>
+  <script defer src="../js/api-client.js"></script>
+  <script defer src="../js/realtime-adapter.js"></script>
+
+  <!-- 4 Lô 1 game modules -->
+  <script defer src="../games/tic-tac-toe/meta.js"></script>
+  <script defer src="../games/tic-tac-toe/rules.js"></script>
+  <script defer src="../games/tic-tac-toe/bot.js"></script>
+  <script defer src="../games/tic-tac-toe/ui.js"></script>
+
+  <script defer src="../games/co-caro/meta.js"></script>
+  <script defer src="../games/co-caro/rules.js"></script>
+  <script defer src="../games/co-caro/bot.js"></script>
+  <script defer src="../games/co-caro/ui.js"></script>
+
+  <script defer src="../games/ran-va-thang/meta.js"></script>
+  <script defer src="../games/ran-va-thang/rules.js"></script>
+  <script defer src="../games/ran-va-thang/bot.js"></script>
+  <script defer src="../games/ran-va-thang/ui.js"></script>
+
+  <script defer src="../games/co-ca-ngua/meta.js"></script>
+  <script defer src="../games/co-ca-ngua/rules.js"></script>
+  <script defer src="../games/co-ca-ngua/bot.js"></script>
+  <script defer src="../games/co-ca-ngua/ui.js"></script>
+
+  <!-- Shared Board Framework & Lô 2: Cờ tướng -->
+  <script defer src="../games/_shared/board/search.js"></script>
+  <script defer src="../games/_shared/board/bot-worker.js"></script>
+  <script defer src="../games/_shared/board/board-ui.js"></script>
+
+  <script defer src="../games/co-tuong/meta.js"></script>
+  <script defer src="../games/co-tuong/rules.js"></script>
+  <script defer src="../games/co-tuong/puzzles.js"></script>
+  <script defer src="../games/co-tuong/bot.js"></script>
+  <script defer src="../games/co-tuong/ui.js"></script>
+
+  <!-- Lô 2 completion: Cờ Vua, Cờ Đam, Ô Ăn Quan, Cờ Lật -->
+  <script defer src="../games/co-vua/meta.js"></script>
+  <script defer src="../games/co-vua/rules.js"></script>
+  <script defer src="../games/co-vua/puzzles.js"></script>
+  <script defer src="../games/co-vua/bot.js"></script>
+  <script defer src="../games/co-vua/ui.js"></script>
+  <script defer src="../games/co-dam/meta.js"></script>
+  <script defer src="../games/co-dam/rules.js"></script>
+  <script defer src="../games/co-dam/bot.js"></script>
+  <script defer src="../games/co-dam/ui.js"></script>
+  <script defer src="../games/o-an-quan/meta.js"></script>
+  <script defer src="../games/o-an-quan/rules.js"></script>
+  <script defer src="../games/o-an-quan/bot.js"></script>
+  <script defer src="../games/o-an-quan/ui.js"></script>
+  <script defer src="../games/co-lat/meta.js"></script>
+  <script defer src="../games/co-lat/rules.js"></script>
+  <script defer src="../games/co-lat/bot.js"></script>
+  <script defer src="../games/co-lat/ui.js"></script>
+
+  <!-- Shared Cards Framework & Lô 3: Tiến Lên, Xì Dách, Ba Cào, Cát Tê, Phỏm Tá Lả -->
+  <script defer src="../games/_shared/cards/deck.js"></script>
+  <script defer src="../games/_shared/cards/chips.js"></script>
+  <script defer src="../games/_shared/cards/card-svg.js"></script>
+  <script defer src="../games/_shared/cards/cards-ui.js"></script>
+  <script defer src="../games/tien-len/meta.js"></script>
+  <script defer src="../games/tien-len/rules.js"></script>
+  <script defer src="../games/tien-len/bot.js"></script>
+  <script defer src="../games/tien-len/ui.js"></script>
+  <script defer src="../games/xi-dach/meta.js"></script>
+  <script defer src="../games/xi-dach/rules.js"></script>
+  <script defer src="../games/xi-dach/bot.js"></script>
+  <script defer src="../games/xi-dach/ui.js"></script>
+  <script defer src="../games/ba-cao/meta.js"></script>
+  <script defer src="../games/ba-cao/rules.js"></script>
+  <script defer src="../games/ba-cao/bot.js"></script>
+  <script defer src="../games/ba-cao/ui.js"></script>
+  <script defer src="../games/cat-te/meta.js"></script>
+  <script defer src="../games/cat-te/rules.js"></script>
+  <script defer src="../games/cat-te/bot.js"></script>
+  <script defer src="../games/cat-te/ui.js"></script>
+  <script defer src="../games/phom-ta-la/meta.js"></script>
+  <script defer src="../games/phom-ta-la/rules.js"></script>
+  <script defer src="../games/phom-ta-la/bot.js"></script>
+  <script defer src="../games/phom-ta-la/ui.js"></script>
+
+  <!-- Lô 4: Đại Gia Hẻm -->
+  <script defer src="../games/dai-gia-hem/data.js"></script>
+  <script defer src="../games/dai-gia-hem/meta.js"></script>
+  <script defer src="../games/dai-gia-hem/rules.js"></script>
+  <script defer src="../games/dai-gia-hem/bot.js"></script>
+  <script defer src="../games/dai-gia-hem/ui.js"></script>
+
+  <script defer src="../js/room-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến bàn chơi</a>
+  <div id="app-header"></div>
+
+  <main id="main-content" class="container section">
+    <div class="room-topbar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <a class="btn btn-ghost btn-sm" href="../sanh/">← Sảnh phòng</a>
+        <span class="room-code-badge" id="room-code-pill">#------</span>
+        <span id="room-game-pill" class="tag">Đang tải...</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span id="conn-status-badge" class="conn-badge" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="conn-status-text">Đang kết nối</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-invite" aria-label="Sao chép link mời phòng">
+          Sao chép link mời
+        </button>
+      </div>
+    </div>
+
+    <div id="room-page-mount">
+      <div class="empty-state">
+        <p class="empty-state-desc">Đang kết nối vào phòng chơi...</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

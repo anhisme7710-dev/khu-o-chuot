@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Biểu tượng khu ổ chuột">
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="#1E1A17" stroke="#E8743B" stroke-width="5"/>
+  <!-- Left ear -->
+  <circle cx="20" cy="22" r="10" fill="#B8A99A" stroke="#120F0D" stroke-width="3"/>
+  <circle cx="20" cy="22" r="5.5" fill="#E89A7B"/>
+  <!-- Right ear -->
+  <circle cx="44" cy="22" r="10" fill="#B8A99A" stroke="#120F0D" stroke-width="3"/>
+  <circle cx="44" cy="22" r="5.5" fill="#E89A7B"/>
+  <!-- Head -->
+  <ellipse cx="32" cy="36" rx="17" ry="15" fill="#D5C6B6" stroke="#120F0D" stroke-width="3"/>
+  <!-- Bandana -->
+  <path d="M16 32 Q32 24 48 32 L46 37 Q32 30 18 37 Z" fill="#E8743B" stroke="#120F0D" stroke-width="2.5"/>
+  <!-- Eyes -->
+  <circle cx="25" cy="38" r="2.7" fill="#120F0D"/>
+  <circle cx="39" cy="38" r="2.7" fill="#120F0D"/>
+  <circle cx="26" cy="37" r="1" fill="#F3E9DC"/>
+  <circle cx="40" cy="37" r="1" fill="#F3E9DC"/>
+  <!-- Nose -->
+  <ellipse cx="32" cy="43.5" rx="3.4" ry="2.4" fill="#E8743B" stroke="#120F0D" stroke-width="2"/>
+  <!-- Whiskers -->
+  <path d="M21 43 L11 41 M21 45.5 L11 47 M43 43 L53 41 M43 45.5 L53 47" stroke="#120F0D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Bulb glint -->
+  <circle cx="51" cy="13" r="4" fill="#F5C542"/>
+</svg>

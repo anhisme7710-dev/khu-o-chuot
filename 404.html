@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đang chuyển hướng — khu ổ chuột</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var hash = window.location.hash || "";
+
+      var gameMatch = path.match(/^(.*)\/game\/([^\/?#]+)\/?$/);
+      if (gameMatch) {
+        var prefix = gameMatch[1] || "";
+        var slug = encodeURIComponent(decodeURIComponent(gameMatch[2]));
+        window.location.replace(prefix + "/game/?slug=" + slug + (search ? "&" + search.slice(1) : "") + hash);
+        return;
+      }
+
+      var roomMatch = path.match(/^(.*)\/phong\/([^\/?#]+)\/?$/);
+      if (roomMatch) {
+        var rPrefix = roomMatch[1] || "";
+        var code = encodeURIComponent(decodeURIComponent(roomMatch[2]));
+        window.location.replace(rPrefix + "/phong/?code=" + code + (search ? "&" + search.slice(1) : "") + hash);
+        return;
+      }
+
+      var parts = path.split("/").filter(Boolean);
+      var repoBase = parts.length > 0 && window.location.hostname.endsWith("github.io")
+        ? "/" + parts[0] + "/"
+        : "/";
+      window.location.replace(repoBase);
+    })();
+  </script>
+</head>
+<body style="background:#1E1A17;color:#F3E9DC;font-family:sans-serif;padding:24px;">
+  <p>Đang chuyển hướng về trang chủ khu ổ chuột...</p>
+</body>
+</html>

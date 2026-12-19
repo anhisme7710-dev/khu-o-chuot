@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chi tiết trò chơi — khu ổ chuột</title>
+  <meta name="description" content="Xem luật chơi, tùy chỉnh biến thể và tạo phòng online, chơi với bot hoặc chơi chung máy tại khu ổ chuột." />
+  <meta name="theme-color" content="#1E1A17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="khu ổ chuột" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Chi tiết game — khu ổ chuột" />
+  <meta property="og:description" content="Chơi ngay cùng bạn bè, luyện với bot hoặc chơi chung một máy." />
+  <meta property="og:image" content="../assets/og-placeholder.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="manifest" href="../manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/game.css" />
+  <link rel="stylesheet" href="../games/_shared/board/board.css" />
+  <link rel="stylesheet" href="../games/_shared/cards/cards.css" />
+  <link rel="stylesheet" href="../games/dai-gia-hem/dai-gia-hem.css" />
+
+  <script defer src="../data/games.js"></script>
+  <script defer src="../components/Illustrations.js"></script>
+  <script defer src="../components/Header.js"></script>
+  <script defer src="../components/Footer.js"></script>
+  <script defer src="../components/Modal.js"></script>
+  <script defer src="../js/local-backend.js"></script>
+  <script defer src="../js/api-client.js"></script>
+  <script defer src="../js/realtime-adapter.js"></script>
+
+  <!-- Shared Board Framework -->
+  <script defer src="../games/_shared/board/search.js"></script>
+  <script defer src="../games/_shared/board/bot-worker.js"></script>
+  <script defer src="../games/_shared/board/board-ui.js"></script>
+
+  <script defer src="../games/tic-tac-toe/meta.js"></script>
+  <script defer src="../games/co-caro/meta.js"></script>
+  <script defer src="../games/ran-va-thang/meta.js"></script>
+  <script defer src="../games/co-ca-ngua/meta.js"></script>
+  <script defer src="../games/co-tuong/meta.js"></script>
+  <script defer src="../games/co-tuong/rules.js"></script>
+  <script defer src="../games/co-tuong/puzzles.js"></script>
+  <script defer src="../games/co-tuong/bot.js"></script>
+  <script defer src="../games/co-tuong/ui.js"></script>
+
+  <!-- Lô 2 completion: Cờ Vua, Cờ Đam, Ô Ăn Quan, Cờ Lật -->
+  <script defer src="../games/co-vua/meta.js"></script>
+  <script defer src="../games/co-vua/rules.js"></script>
+  <script defer src="../games/co-vua/puzzles.js"></script>
+  <script defer src="../games/co-vua/bot.js"></script>
+  <script defer src="../games/co-vua/ui.js"></script>
+  <script defer src="../games/co-dam/meta.js"></script>
+  <script defer src="../games/co-dam/rules.js"></script>
+  <script defer src="../games/co-dam/bot.js"></script>
+  <script defer src="../games/co-dam/ui.js"></script>
+  <script defer src="../games/o-an-quan/meta.js"></script>
+  <script defer src="../games/o-an-quan/rules.js"></script>
+  <script defer src="../games/o-an-quan/bot.js"></script>
+  <script defer src="../games/o-an-quan/ui.js"></script>
+  <script defer src="../games/co-lat/meta.js"></script>
+  <script defer src="../games/co-lat/rules.js"></script>
+  <script defer src="../games/co-lat/bot.js"></script>
+  <script defer src="../games/co-lat/ui.js"></script>
+
+  <!-- Shared Cards Framework & Lô 3: Tiến Lên, Xì Dách, Ba Cào, Cát Tê, Phỏm Tá Lả -->
+  <script defer src="../games/_shared/cards/deck.js"></script>
+  <script defer src="../games/_shared/cards/chips.js"></script>
+  <script defer src="../games/_shared/cards/card-svg.js"></script>
+  <script defer src="../games/_shared/cards/cards-ui.js"></script>
+  <script defer src="../games/tien-len/meta.js"></script>
+  <script defer src="../games/tien-len/rules.js"></script>
+  <script defer src="../games/tien-len/bot.js"></script>
+  <script defer src="../games/tien-len/ui.js"></script>
+  <script defer src="../games/xi-dach/meta.js"></script>
+  <script defer src="../games/xi-dach/rules.js"></script>
+  <script defer src="../games/xi-dach/bot.js"></script>
+  <script defer src="../games/xi-dach/ui.js"></script>
+  <script defer src="../games/ba-cao/meta.js"></script>
+  <script defer src="../games/ba-cao/rules.js"></script>
+  <script defer src="../games/ba-cao/bot.js"></script>
+  <script defer src="../games/ba-cao/ui.js"></script>
+  <script defer src="../games/cat-te/meta.js"></script>
+  <script defer src="../games/cat-te/rules.js"></script>
+  <script defer src="../games/cat-te/bot.js"></script>
+  <script defer src="../games/cat-te/ui.js"></script>
+  <script defer src="../games/phom-ta-la/meta.js"></script>
+  <script defer src="../games/phom-ta-la/rules.js"></script>
+  <script defer src="../games/phom-ta-la/bot.js"></script>
+  <script defer src="../games/phom-ta-la/ui.js"></script>
+
+  <!-- Lô 4: Đại Gia Hẻm -->
+  <script defer src="../games/dai-gia-hem/data.js"></script>
+  <script defer src="../games/dai-gia-hem/meta.js"></script>
+  <script defer src="../games/dai-gia-hem/rules.js"></script>
+  <script defer src="../games/dai-gia-hem/bot.js"></script>
+  <script defer src="../games/dai-gia-hem/ui.js"></script>
+
+  <script defer src="../js/game-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <div id="app-header"></div>
+
+  <main id="main-content" class="container section">
+    <nav aria-label="Đường dẫn" style="margin-bottom: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--text-muted);">
+      <a href="../" style="color: var(--accent-lamp); font-weight: 700;">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a href="../sanh/" style="color: var(--accent-lamp); font-weight: 700;">Sảnh phòng</a>
+      <span aria-hidden="true">/</span>
+      <span id="breadcrumb-game-name">Đang tải...</span>
+    </nav>
+
+    <div id="game-detail-mount"></div>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* Design tokens cho "khu ổ chuột" — Chủ đề hẻm Sài Gòn tối ấm */
+:root {
+  color-scheme: dark;
+
+  /* Màu nền & bề mặt */
+  --bg-alley: #1E1A17;
+  --bg-wall: #241F1B;
+  --bg-card: #2A241F;
+  --bg-card-hover: #332C26;
+  --bg-input: #171411;
+  --bg-elevated: #362E28;
+
+  /* Viền */
+  --border-ink: #120F0D;
+  --border-warm: #433931;
+  --border-soft: #54473C;
+
+  /* Màu nhấn thương hiệu */
+  --accent-brick: #E8743B;
+  --accent-brick-hover: #F2854E;
+  --accent-brick-active: #C95E29;
+  --accent-lamp: #F5C542;
+  --accent-lamp-hover: #FFD35E;
+  --accent-moss: #5FAF7A;
+  --accent-rust: #D64E4E;
+  --accent-tin: #7A9BB0;
+
+  /* Chữ */
+  --text-cream: #F3E9DC;
+  --text-muted: #C2B3A3;
+  --text-dim: #9C8E80;
+  --text-ink: #1A1410;
+
+  /* Font */
+  --font-display: "Lilita One", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Cỡ chữ */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.5rem, 2.5vw, 1.95rem);
+  --text-hero: clamp(2.15rem, 6vw, 3.65rem);
+
+  /* Khoảng cách */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Bố cục */
+  --container-max: 1200px;
+  --tap-min: 44px;
+
+  /* Bo góc */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Đổ bóng kiểu sticker */
+  --shadow-sticker-sm: 0 3px 0 #120F0D;
+  --shadow-sticker: 0 4px 0 #120F0D;
+  --shadow-card: 0 5px 0 #120F0D;
+  --shadow-card-hover: 0 9px 0 #120F0D;
+  --shadow-modal: 0 12px 0 #120F0D, 0 24px 48px rgba(0, 0, 0, 0.55);
+  --shadow-glow-lamp: 0 0 14px rgba(245, 197, 66, 0.55);
+
+  /* Z-index */
+  --z-base: 1;
+  --z-header: 40;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  /* Chuyển động */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

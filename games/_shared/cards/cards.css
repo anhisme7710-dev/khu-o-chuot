@@ -1,0 +1,346 @@
+/* Shared Cards Framework styles — Saigon-alley green-moss table */
+
+.kc-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 18px;
+  border: 3px solid #120F0D;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 45%, rgba(95, 175, 122, 0.24), transparent 72%),
+    linear-gradient(180deg, #1E3326, #17271E);
+  box-shadow: 0 6px 0 #120F0D, inset 0 0 0 2px rgba(245, 197, 66, 0.16);
+  color: #F3E9DC;
+}
+
+.kc-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  background: rgba(18, 15, 13, 0.45);
+  color: #F5C542;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.kc-opponents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kc-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 112px;
+  max-width: 160px;
+  flex: 1 1 112px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid #120F0D;
+  background: rgba(30, 26, 23, 0.88);
+  box-shadow: 0 3px 0 #120F0D;
+}
+
+.kc-seat.is-turn {
+  border-color: #F5C542;
+  box-shadow: 0 0 12px rgba(245, 197, 66, 0.45), 0 3px 0 #120F0D;
+}
+
+.kc-seat.is-passed {
+  opacity: 0.62;
+}
+
+.kc-seat-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kc-seat-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  color: #F5C542;
+}
+
+.kc-seat-backs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.kc-mini-back {
+  width: 24px;
+  height: 34px;
+  margin-left: -12px;
+}
+
+.kc-mini-back:first-child {
+  margin-left: 0;
+}
+
+.kc-badge-pass {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #D64E4E;
+  color: #F3E9DC;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* Center play pile */
+.kc-center {
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px dashed rgba(245, 197, 66, 0.35);
+  background: rgba(18, 15, 13, 0.28);
+}
+
+.kc-pile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.kc-pile-card {
+  width: 64px;
+  height: 90px;
+  filter: drop-shadow(0 4px 0 #120F0D);
+  animation: kc-fly-in 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes kc-fly-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kc-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #F3E9DC;
+  text-align: center;
+}
+
+/* Interactive player hand */
+.kc-hand-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid #120F0D;
+  background: rgba(23, 20, 17, 0.86);
+}
+
+.kc-hand-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 16px 8px 6px;
+  min-height: 120px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kc-hand-card {
+  position: relative;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 82px;
+  margin-left: -18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+  touch-action: manipulation;
+}
+
+.kc-hand-card:first-child {
+  margin-left: 0;
+}
+
+.kc-hand-card .koc-card-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kc-hand-card:hover:not(:disabled) {
+  transform: translateY(-6px);
+  z-index: 2;
+}
+
+.kc-hand-card.is-selected {
+  transform: translateY(-14px);
+  z-index: 4;
+  filter: drop-shadow(0 0 8px rgba(245, 197, 66, 0.85));
+}
+
+.kc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid #120F0D;
+  background: #2A241F;
+  color: #F3E9DC;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 0 #120F0D;
+  cursor: pointer;
+}
+
+.kc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kc-btn--play {
+  background: #E8743B;
+  color: #1A1410;
+}
+
+.kc-btn--pass {
+  background: #7A9BB0;
+  color: #1A1410;
+}
+
+.kc-btn--sort {
+  background: #F5C542;
+  color: #1A1410;
+}
+
+.kc-combo-preview {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5FAF7A;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+/* Pass-and-play privacy handoff overlay */
+.kc-handoff-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 18px;
+  border-radius: 14px;
+  border: 2px solid #F5C542;
+  background: rgba(23, 20, 17, 0.96);
+  text-align: center;
+}
+
+.kc-handoff-title {
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 1.4rem;
+  color: #F5C542;
+}
+
+/* Result summary table */
+.kc-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.kc-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #433931;
+  background: #241F1B;
+  font-size: 0.88rem;
+}
+
+.kc-delta-pos {
+  color: #5FAF7A;
+  font-weight: 800;
+}
+
+.kc-delta-neg {
+  color: #D64E4E;
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .kc-table {
+    padding: 10px;
+  }
+
+  .kc-hand-scroll {
+    justify-content: flex-start;
+  }
+
+  .kc-hand-card {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 74px;
+    margin-left: -16px;
+  }
+
+  .kc-pile-card {
+    width: 52px;
+    height: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-pile-card,
+  .kc-hand-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}

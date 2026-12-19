@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>khu ổ chuột — Board game tiếng Việt online</title>
+  <meta name="description" content="Chơi board game tiếng Việt online miễn phí cùng bạn bè: Cờ Caro, Tiến Lên, Bầu Cua, Nối Từ, Ô Ăn Quan, Vẽ Bậy Đoán Chữ. Vào hẻm là chơi!" />
+  <meta name="theme-color" content="#1E1A17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="khu ổ chuột" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="khu ổ chuột — Vào hẻm là chơi" />
+  <meta property="og:description" content="Sân chơi board game dân gian &amp; tụ tập tiếng Việt online ngay trong trình duyệt." />
+  <meta property="og:image" content="./assets/og-placeholder.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+
+  <!-- Data & Components -->
+  <script defer src="./data/games.js"></script>
+  <script defer src="./data/rooms.js"></script>
+  <script defer src="./components/Illustrations.js"></script>
+  <script defer src="./components/Header.js"></script>
+  <script defer src="./components/Hero.js"></script>
+  <script defer src="./components/RoomCard.js"></script>
+  <script defer src="./components/GameCard.js"></script>
+  <script defer src="./components/FilterBar.js"></script>
+  <script defer src="./components/Modal.js"></script>
+  <script defer src="./components/Footer.js"></script>
+  <script defer src="./js/local-backend.js"></script>
+  <script defer src="./js/api-client.js"></script>
+  <script defer src="./js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div id="app-header"></div>
+
+  <main id="main-content">
+    <div id="hero-section"></div>
+
+    <section class="section" id="phong-dang-mo" aria-labelledby="rooms-heading">
+      <div class="container">
+        <div class="section-head">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h2 class="section-title" id="rooms-heading">Phòng đang mở</h2>
+            <span class="section-count" id="rooms-count-badge">0 phòng</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-modal="create-room">+ Tạo phòng</button>
+        </div>
+        <div class="rooms-grid" id="rooms-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="dang-hot" aria-labelledby="hot-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="hot-heading">Đang hot</h2>
+          <div class="carousel-controls">
+            <button type="button" class="btn btn-ghost btn-icon" data-carousel-dir="-1" aria-label="Cuộn sang trái">←</button>
+            <button type="button" class="btn btn-ghost btn-icon" data-carousel-dir="1" aria-label="Cuộn sang phải">→</button>
+          </div>
+        </div>
+        <div class="hot-track-wrap">
+          <div class="hot-track" id="hot-track" aria-label="Danh sách game nổi bật"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="danh-sach-game" aria-labelledby="games-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="games-heading">Tất cả game</h2>
+        </div>
+        <div id="filter-bar-mount"></div>
+        <div class="games-grid" id="games-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="gop-y" aria-label="Góp ý game tiếp theo">
+      <div id="feedback-section"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sảnh phòng đang mở — khu ổ chuột</title>
+  <meta name="description" content="Xem các phòng board game tiếng Việt đang mở tại khu ổ chuột, lọc theo trò chơi và tạo phòng mới chơi cùng bạn bè hoặc bot." />
+  <meta name="theme-color" content="#1E1A17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="khu ổ chuột" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Sảnh phòng — khu ổ chuột" />
+  <meta property="og:description" content="Vào ngay phòng đang chờ hoặc tạo bàn mới cho Cờ Caro, Cờ XO, Rắn và Thang, Cờ Cá Ngựa." />
+  <meta property="og:image" content="../assets/og-placeholder.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="manifest" href="../manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/game.css" />
+
+  <script defer src="../data/games.js"></script>
+  <script defer src="../components/Illustrations.js"></script>
+  <script defer src="../components/Header.js"></script>
+  <script defer src="../components/Footer.js"></script>
+  <script defer src="../components/Modal.js"></script>
+  <script defer src="../js/local-backend.js"></script>
+  <script defer src="../js/api-client.js"></script>
+
+  <!-- Game meta for create-room variant options -->
+  <script defer src="../games/tic-tac-toe/meta.js"></script>
+  <script defer src="../games/co-caro/meta.js"></script>
+  <script defer src="../games/ran-va-thang/meta.js"></script>
+  <script defer src="../games/co-ca-ngua/meta.js"></script>
+  <script defer src="../games/co-tuong/meta.js"></script>
+  <script defer src="../games/co-vua/meta.js"></script>
+  <script defer src="../games/co-dam/meta.js"></script>
+  <script defer src="../games/o-an-quan/meta.js"></script>
+  <script defer src="../games/co-lat/meta.js"></script>
+  <script defer src="../games/tien-len/meta.js"></script>
+  <script defer src="../games/xi-dach/meta.js"></script>
+  <script defer src="../games/ba-cao/meta.js"></script>
+  <script defer src="../games/cat-te/meta.js"></script>
+  <script defer src="../games/phom-ta-la/meta.js"></script>
+  <script defer src="../games/dai-gia-hem/meta.js"></script>
+
+  <script defer src="../js/lobby.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến danh sách phòng</a>
+  <div id="app-header"></div>
+
+  <main id="main-content" class="container section">
+    <section class="page-banner" aria-labelledby="lobby-heading">
+      <div class="page-banner-copy">
+        <span class="hero-badge"><span class="live-dot" aria-hidden="true"></span> Sảnh phòng trực tiếp</span>
+        <h1 class="section-title" id="lobby-heading">Sảnh phòng đang mở</h1>
+        <p style="color: var(--text-muted); font-size: var(--text-sm); margin-top: 6px; max-width: 56ch;">
+          Chọn phòng còn trống để vào chơi ngay, nhập mã phòng bạn bè gửi, hoặc tự mở bàn mới với luật riêng và xu ảo miễn phí.
+        </p>
+      </div>
+      <div class="page-banner-actions" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <button type="button" class="btn btn-ghost" id="btn-refresh-rooms" aria-label="Làm mới danh sách phòng">
+          ↻ Làm mới
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-open-create-room">
+          + Tạo phòng mới
+        </button>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Tìm theo mã phòng và lọc game" style="margin-top: var(--space-5);">
+      <form id="lobby-join-code-form" class="code-join-form" style="max-width: 340px;" novalidate>
+        <label for="lobby-code-input" class="sr-only">Nhập mã phòng</label>
+        <input
+          id="lobby-code-input"
+          class="room-code-input"
+          name="code"
+          maxlength="6"
+          placeholder="NHẬP MÃ PHÒNG"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-lamp">Vào</button>
+      </form>
+
+      <div class="filter-row" role="group" aria-label="Lọc phòng theo game" id="lobby-game-filters"></div>
+
+      <div class="filter-summary">
+        <span id="lobby-status-text" aria-live="polite">Đang tải danh sách phòng...</span>
+        <a class="section-link" href="/#danh-sach-game" style="min-height: auto; padding: 0;">← Xem tất cả game</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="lobby-rooms-heading">
+      <h2 id="lobby-rooms-heading" class="sr-only">Danh sách phòng</h2>
+      <div class="rooms-grid" id="lobby-rooms-grid"></div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
